@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="awh-favicon.png" type="image/png">
+<title>Ascend in Illinois - Three Accounts, One Pricing Story · HQ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap">
+<style>
+:root {
+    --deck-workspace-bg: #e8eaed;
+    --deck-workspace-bg-2: #f1f3f4;
+    --slide-card-border: 1px solid #dadce0;
+    --bg-primary: #FAFBFC;
+    --bg-white: #FFFFFF;
+    --bg-dark: #1C1C1C;
+    --bg-teal: #4295a5;
+    --bg-teal-light: #EBF5F7;
+    --bg-teal-subtle: #F4FAFB;
+    --bg-warm-gray: #F3F6F8;
+    --text-primary: #1C1C1C;
+    --text-secondary: #6E756F;
+    --text-tertiary: #9CA3A0;
+    --text-white: #FFFFFF;
+    --text-teal: #4295a5;
+    --text-teal-dark: #2E6F7C;
+    --accent: #4295a5;
+    --accent-dark: #357A88;
+    --accent-light: #5BB0BF;
+    --accent-glow: rgba(66, 149, 165, 0.15);
+    --accent-border: rgba(66, 149, 165, 0.25);
+    --green: #22C55E;
+    --yellow: #EAB308;
+    --red: #EF4444;
+    --amber-bg: #FFF3D6;
+    --amber-border: #E8C268;
+    --amber-text: #8a6210;
+    --house-bg: #ECECEC;
+    --font-display: 'Inter', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --title-size: clamp(2.1rem, 5.2vw, 4.2rem);
+    --h2-size: clamp(1.6rem, 3.5vw, 2.7rem);
+    --h3-size: clamp(1.15rem, 2.3vw, 1.8rem);
+    --body-size: clamp(0.8rem, 1.35vw, 1.12rem);
+    --small-size: clamp(0.69rem, 1.05vw, 0.92rem);
+    --tiny-size: clamp(0.62rem, 0.86vw, 0.8rem);
+    --slide-padding: clamp(1.1rem, 2.8vw, 2.35rem);
+    --content-gap: clamp(1.1rem, 2.5vw, 2.2rem);
+    --element-gap: clamp(0.45rem, 1vw, 0.9rem);
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --duration: 0.6s;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-snap-type: y mandatory; height: 100%; overflow-x: hidden; background: var(--deck-workspace-bg); }
+body { font-family: var(--font-body); background: linear-gradient(180deg, var(--deck-workspace-bg-2) 0%, var(--deck-workspace-bg) 38%, #e3e5e8 100%); color: var(--text-primary); overflow-x: hidden; height: 100%; -webkit-font-smoothing: antialiased; }
+
+.slide { --slide-scale: min(1, 100vw / 1280px, 100dvh / 720px); width: 100%; min-height: 100vh; min-height: 100dvh; overflow: hidden; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; padding: 0; background: linear-gradient(180deg, var(--deck-workspace-bg-2) 0%, var(--deck-workspace-bg) 38%, #e3e5e8 100%); }
+.slide-scaler-wrap { width: calc(1280px * var(--slide-scale)); height: calc(720px * var(--slide-scale)); display: flex; align-items: center; justify-content: center; flex-shrink: 0; filter: drop-shadow(0 1px 2px rgba(60,64,67,0.26)) drop-shadow(0 2px 6px rgba(60,64,67,0.14)); }
+.slide-scaler { position: relative; width: 1280px; height: 720px; flex-shrink: 0; transform: translateZ(0) scale(var(--slide-scale)); transform-origin: center center; backface-visibility: hidden; overflow: hidden; padding: calc(var(--slide-padding) + 6px) var(--slide-padding); box-sizing: border-box; display: flex; flex-direction: column; background: var(--bg-white); border-radius: 2px; border: var(--slide-card-border); }
+.slide-content { flex: 1; display: flex; flex-direction: column; justify-content: center; justify-content: safe center; min-height: 0; max-height: 100%; overflow: hidden; }
+.slide--accent-top .slide-scaler::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--accent); }
+.slide--dark .slide-scaler { background: var(--bg-dark); color: var(--text-white); }
+.slide--dark .subtitle { color: rgba(255,255,255,0.72); }
+
+.corner-logo { position: absolute; top: 22px; right: 26px; width: 38px; height: 38px; z-index: 5; display: block; object-fit: contain; }
+.slide-number { position: absolute; bottom: 18px; right: 26px; font-size: var(--tiny-size); color: var(--text-tertiary); font-weight: 500; letter-spacing: 0.06em; }
+.slide--dark .slide-number { color: rgba(255,255,255,0.4); }
+
+.display-title { font-size: var(--title-size); font-weight: 900; line-height: 1.14; letter-spacing: -0.02em; }
+.section-title { font-size: var(--h2-size); font-weight: 800; line-height: 1.22; letter-spacing: -0.015em; }
+.subsection-title { font-size: var(--h3-size); font-weight: 700; line-height: 1.25; }
+.subtitle { font-size: var(--body-size); color: var(--text-secondary); line-height: 1.5; }
+.badge { display: inline-flex; align-self: flex-start; align-items: center; padding: 0.32em 0.95em; border: 1.5px solid var(--accent-border); color: var(--text-teal-dark); border-radius: 999px; font-size: var(--tiny-size); font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; background: var(--bg-teal-subtle); }
+.badge--dark { background: var(--accent); color: #fff; border-color: var(--accent); }
+.tag { display: inline-flex; align-items: center; padding: 0.25em 0.8em; border: 1px solid var(--accent-border); color: var(--text-teal-dark); border-radius: 999px; font-size: var(--tiny-size); font-weight: 600; background: #fff; }
+.tag--white { border-color: rgba(255,255,255,0.35); color: rgba(255,255,255,0.85); background: transparent; }
+.tag--amber { border-color: var(--amber-border); color: var(--amber-text); background: var(--amber-bg); }
+.tag--house { border-color: #c9c9c9; color: #666; background: var(--house-bg); }
+
+.card { background: var(--bg-white); border: 1px solid #E4E9EC; border-radius: var(--radius-lg); padding: clamp(0.9rem, 2.2vw, 1.6rem); }
+.card--accent { background: var(--bg-teal-light); border-color: var(--accent-border); }
+.card--subtle { background: var(--bg-teal-subtle); border-color: var(--accent-border); }
+.card--warm { background: var(--bg-warm-gray); border-color: #E4E9EC; }
+.card--amber { background: var(--amber-bg); border-color: var(--amber-border); }
+.card--dark { background: #262626; border-color: #333; color: #fff; }
+
+.stat-box { display: flex; flex-direction: column; gap: 0.15em; }
+.stat-number { font-size: clamp(1.7rem, 3.6vw, 2.9rem); font-weight: 900; color: var(--text-teal-dark); letter-spacing: -0.02em; line-height: 1.05; }
+.stat-label { font-size: var(--tiny-size); color: var(--text-secondary); font-weight: 500; line-height: 1.35; }
+.metric-mini { background: var(--bg-teal-subtle); border: 1px solid var(--accent-border); border-radius: var(--radius-md); padding: 0.55rem 0.8rem; }
+.metric-mini__value { font-weight: 800; font-size: var(--body-size); color: var(--text-teal-dark); line-height: 1.2; }
+.metric-mini__label { font-size: var(--tiny-size); color: var(--text-secondary); line-height: 1.3; }
+.metric-mini--amber { background: var(--amber-bg); border-color: var(--amber-border); }
+.metric-mini--amber .metric-mini__value { color: var(--amber-text); }
+
+.data-table { width: 100%; border-collapse: collapse; font-size: var(--small-size); }
+.data-table th { text-align: left; font-weight: 700; color: var(--text-secondary); font-size: var(--tiny-size); text-transform: uppercase; letter-spacing: 0.06em; padding: 0.45em 0.7em; border-bottom: 2px solid #E4E9EC; white-space: nowrap; }
+.data-table td { padding: 0.42em 0.7em; border-bottom: 1px solid #EEF1F3; line-height: 1.3; }
+.data-table tr:last-child td { border-bottom: none; }
+.data-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.data-table .highlight { color: var(--text-teal-dark); font-weight: 700; }
+.data-table .positive { color: #15803d; font-weight: 600; }
+.data-table .negative { color: #b91c1c; font-weight: 600; }
+.data-table tr.row-ascend td { background: var(--amber-bg); font-weight: 600; }
+.data-table tr.row-ascend td:first-child { box-shadow: inset 3px 0 0 var(--amber-border); }
+.data-table tr.row-house td { background: var(--house-bg); color: #555; }
+
+.h-bar-chart { display: flex; flex-direction: column; gap: 0.5rem; }
+.h-bar-row { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 0.7rem; }
+.h-bar-label { font-size: var(--tiny-size); font-weight: 700; color: var(--text-secondary); text-align: right; }
+.h-bar-track { position: relative; height: 26px; background: transparent; min-width: 0; }
+.h-bar-menu { position: absolute; left: 0; top: 5px; height: 16px; border-radius: 4px; background: #DBE3E7; }
+.h-bar-fill { position: absolute; left: 0; top: 5px; height: 16px; border-radius: 4px; background: var(--accent); display: flex; align-items: center; }
+.h-bar-fill span { position: absolute; left: calc(100% + 8px); font-size: var(--tiny-size); font-weight: 800; color: var(--text-primary); white-space: nowrap; }
+.h-bar-row.is-ascend .h-bar-fill { background: #D9A53C; }
+.h-bar-row.is-ascend .h-bar-label { color: var(--amber-text); }
+
+.status { display: inline-flex; align-items: center; gap: 0.4em; font-size: var(--tiny-size); font-weight: 700; }
+.status-dot { width: 9px; height: 9px; border-radius: 50%; }
+.status--green .status-dot { background: var(--green); } .status--green { color: #15803d; }
+.status--yellow .status-dot { background: var(--yellow); } .status--yellow { color: #a16207; }
+.status--red .status-dot { background: var(--red); } .status--red { color: #b91c1c; }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--content-gap); min-height: 0; }
+.split-60-40 { display: grid; grid-template-columns: 3fr 2fr; gap: var(--content-gap); min-height: 0; }
+.split-40-60 { display: grid; grid-template-columns: 2fr 3fr; gap: var(--content-gap); min-height: 0; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--element-gap); min-height: 0; }
+.four-col { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--element-gap); min-height: 0; }
+.flex-col { display: flex; flex-direction: column; }
+.flex-row { display: flex; flex-direction: row; align-items: center; }
+.flex-1 { flex: 1; }
+.justify-center { justify-content: center; }
+.items-center { align-items: center; }
+.gap-xs { gap: var(--element-gap); }
+.gap-sm { gap: clamp(0.6rem, 1.4vw, 0.95rem); }
+.gap-md { gap: var(--content-gap); }
+.mb-xs { margin-bottom: var(--element-gap); }
+.mb-sm { margin-bottom: clamp(0.6rem, 1.4vw, 0.95rem); }
+.mb-md { margin-bottom: var(--content-gap); }
+.mt-auto { margin-top: auto; }
+
+.spark { width: 100%; height: 56px; display: block; }
+.spark polyline { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.spark .ln-ascend { stroke: #D9A53C; }
+.spark .ln-comp { stroke: var(--accent); }
+.spark-cap { font-size: var(--tiny-size); color: var(--text-secondary); display: flex; gap: 1em; flex-wrap: wrap; }
+.spark-cap i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity var(--duration) var(--ease-out-expo), transform var(--duration) var(--ease-out-expo); }
+.slide.visible .reveal { opacity: 1; transform: translateY(0); }
+.slide.visible .reveal:nth-child(1) { transition-delay: 0.05s; }
+.slide.visible .reveal:nth-child(2) { transition-delay: 0.1s; }
+.slide.visible .reveal:nth-child(3) { transition-delay: 0.15s; }
+.slide.visible .reveal:nth-child(4) { transition-delay: 0.2s; }
+.slide.visible .reveal:nth-child(5) { transition-delay: 0.25s; }
+.slide.visible .reveal:nth-child(6) { transition-delay: 0.3s; }
+
+.progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--accent); z-index: 100; transition: width 0.4s var(--ease-out-expo); width: 0; }
+.nav-dots { position: fixed; right: 14px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 9px; z-index: 100; }
+.nav-dot { width: 9px; height: 9px; border-radius: 50%; border: none; background: rgba(60,64,67,0.25); cursor: pointer; padding: 0; transition: all 0.25s; }
+.nav-dot.active { background: var(--accent); transform: scale(1.35); }
+
+.footnote { font-size: var(--tiny-size); color: var(--text-tertiary); line-height: 1.4; }
+.kbd-hint { position: fixed; bottom: 14px; left: 18px; font-size: 11px; color: rgba(60,64,67,0.5); z-index: 100; }
+
+@media (max-height: 700px) {
+    :root { --slide-padding: clamp(1rem, 3vw, 2.5rem); --content-gap: clamp(0.5rem, 1.5vw, 1rem); --title-size: clamp(1.5rem, 4vw, 2.8rem); --h2-size: clamp(1.2rem, 2.5vw, 1.8rem); }
+}
+@media (max-height: 600px) {
+    :root { --slide-padding: clamp(0.75rem, 2.5vw, 1.5rem); --content-gap: clamp(0.3rem, 1vw, 0.75rem); --title-size: clamp(1.2rem, 3.5vw, 2.2rem); --body-size: clamp(0.65rem, 1vw, 0.85rem); --small-size: clamp(0.58rem, 0.8vw, 0.72rem); }
+    .nav-dots { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
+    html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<nav class="nav-dots" id="navDots"></nav>
+<div class="kbd-hint">↑ ↓ to navigate</div>
+
+<!-- ============ 01 · TITLE ============ -->
+<section class="slide slide--dark" data-slide="1">
+    <div class="slide-scaler-wrap"><div class="slide-scaler">
+    <img class="corner-logo" src="brand-color-icon.svg" alt="Headquarters" width="38" height="38">
+    <div class="slide-content flex-col gap-sm">
+        <div class="badge badge--dark reveal">Headquarters × Ascend Wellness</div>
+        <h1 class="display-title reveal" style="max-width: 20ch;">Ascend in Illinois: three accounts, one pricing story.</h1>
+        <p class="subtitle reveal" style="max-width: 58ch;">Competitive read on nuEra, Bud&nbsp;&amp;&nbsp;Rita's, and EarthMed - shelf position, real out-the-door pricing, and the doors to win next.</p>
+        <div class="flex-row gap-xs reveal" style="flex-wrap: wrap; margin-top: 0.4rem;">
+            <span class="tag tag--white">Prepared for Brandon · Ascend Wellness</span>
+            <span class="tag tag--white">Captured June 10–11, 2026</span>
+        </div>
+    </div>
+    <div class="slide-number">01 / 10</div>
+    </div></div>
+</section>
+
+<!-- ============ 02 · SCORECARD ============ -->
+<section class="slide slide--accent-top" data-slide="2">
+    <div class="slide-scaler-wrap"><div class="slide-scaler">
+    <img class="corner-logo" src="brand-color-icon.svg" alt="Headquarters" width="38" height="38">
+    <div class="slide-content flex-col">
+        <div class="badge reveal mb-xs">Executive scorecard</div>
+        <h2 class="section-title reveal mb-xs">Strong in flower and pre-rolls. Invisible in vapes.</h2>
+        <p class="subtitle reveal mb-sm">Ascend's rank among all supplier groups at each account, by category - with shelf share of active SKUs.</p>
+        <div class="reveal mb-sm">
+        <table class="data-table">
+            <thead><tr><th>Account</th><th>Flower</th><th>Pre-Rolls</th><th>Vapes</th><th>Edibles</th></tr></thead>
+            <tbody>
+                <tr>
+                    <td><b>nuEra</b> <span class="footnote">9 doors</span></td>
+                    <td><span class="status status--green"><span class="status-dot"></span>#4 · 9.2%</span></td>
+                    <td><span class="status status--green"><span class="status-dot"></span>#3 · 9.6%</span></td>
+                    <td><span class="status status--red"><span class="status-dot"></span>#24 · 1.1%</span></td>
+                    <td><span class="status status--red"><span class="status-dot"></span>#27 · 0.6%</span></td>
+                </tr>
+                <tr>
+                    <td><b>Bud &amp; Rita's</b> <span class="footnote">5 doors</span></td>
+                    <td><span class="status status--yellow"><span class="status-dot"></span>#10 · 3.4%</span></td>
+                    <td><span class="status status--green"><span class="status-dot"></span>#4 · 4.7%</span></td>
+                    <td><span class="status status--yellow"><span class="status-dot"></span>#11 · 3.7%</span></td>
+                    <td><span class="status status--red"><span class="status-dot"></span>#26 · 0.8%</span></td>
+                </tr>
+                <tr>
+                    <td><b>EarthMed</b> <span class="footnote">3 doors</span></td>
+                    <td><span class="status status--green"><span class="status-dot"></span>#2 · 6.7%</span></td>
+                    <td><span class="status status--yellow"><span class="status-dot"></span>#8 · 3.8%</span></td>
+                    <td><span class="status status--yellow"><span class="status-dot"></span>#12 · 2.1%</span></td>
+                    <td><span class="status status--yellow"><span class="status-dot"></span>#13 · 2.5%</span></td>
+                </tr>
+            </tbody>
+        </table>
+        </div>
+        <div class="three-col reveal">
+            <div class="metric-mini"><div class="metric-mini__value">#2 in flower at EarthMed</div><div class="metric-mini__label">Proof Ascend can anchor a category at these accounts - sell from here</div></div>
+            <div class="metric-mini metric-mini--amber"><div class="metric-mini__value">Vapes: #24 / #11 / #12</div><div class="metric-mini__label">The gap - in the state's hottest category, at all three accounts</div></div>
+            <div class="metric-mini"><div class="metric-mini__value">Cresco vapes: 100% of nuEra doors</div><div class="metric-mini__label">vs. Ozone in 5 of 9 - distribution, not demand, is the constraint</div></div>
+        </div>
+    </div>
+    <div class="slide-number">02 / 10</div>
+    </div></div>
+</section>
+
+<!-- ============ 03 · 2G LADDER HERO ============ -->
+<section class="slide slide--accent-top" data-slide="3">
+    <div class="slide-scaler-wrap"><div class="slide-scaler">
+    <img class="corner-logo" src="brand-color-icon.svg" alt="Headquarters" width="38" height="38">
+    <div class="slide-content flex-col">
+        <div class="badge reveal mb-xs">Pricing · 2-gram disposables</div>
+        <h2 class="section-title reveal mb-xs">Menu price says you're mid-pack. Effective price says you're being undercut.</h2>
+        <p class="subtitle reveal mb-md">Across the 17 stores, live discounts rewrite the ladder: Cresco lists near you at $57.75 - and goes out the door at <b>$33</b>.</p>
+        <div class="split-60-40 reveal">
+            <div class="card flex-col gap-xs">
+                <div class="h-bar-chart" style="--max: 73.4;">
+                    <div class="h-bar-row"><div class="h-bar-label">Cresco</div><div class="h-bar-track"><div class="h-bar-menu" style="width: 67%;"></div><div class="h-bar-fill" style="width: 38%;"><span>$33.00 <span style="font-weight:500;color:var(--text-tertiary)">/ $57.75 menu</span></span></div></div></div>
+                    <div class="h-bar-row is-ascend"><div class="h-bar-label">ASCEND</div><div class="h-bar-track"><div class="h-bar-menu" style="width: 71%;"></div><div class="h-bar-fill" style="width: 44%;"><span>$38.25 <span style="font-weight:500;color:var(--text-tertiary)">/ $61.65 menu</span></span></div></div></div>
+                    <div class="h-bar-row"><div class="h-bar-label">Curaleaf</div><div class="h-bar-track"><div class="h-bar-menu" style="width: 66%;"></div><div class="h-bar-fill" style="width: 58%;"><span>$50.00 <span style="font-weight:500;color:var(--text-tertiary)">/ $57.38 menu</span></span></div></div></div>
+                    <div class="h-bar-row"><div class="h-bar-label">GTI</div><div class="h-bar-track"><div class="h-bar-menu" style="width: 80%;"></div><div class="h-bar-fill" style="width: 77%;"><span>$66.52 <span style="font-weight:500;color:var(--text-tertiary)">/ $69.52 menu</span></span></div></div></div>
+                    <div class="h-bar-row"><div class="h-bar-label">Verano</div><div class="h-bar-track"><div class="h-bar-menu" style="width: 85%;"></div><div class="h-bar-fill" style="width: 79%;"><span>$68.00 <span style="font-weight:500;color:var(--text-tertiary)">/ $73.40 menu</span></span></div></div></div>
+                </div>
+                <p class="footnote" style="margin-top: 0.4rem;"><span style="display:inline-block;width:13px;height:9px;background:var(--accent);border-radius:2px;vertical-align:-1px;"></span> effective (out-the-door) &nbsp; <span style="display:inline-block;width:13px;height:9px;background:#DBE3E7;border-radius:2px;vertical-align:-1px;"></span> menu &nbsp;·&nbsp; avg across in-stock SKUs at the 3 accounts · Ascend n=4 SKUs (thin - treat as directional) · value brands Joos &amp; Vapin Ape also sit at $32 effective</p>
+            </div>
+            <div class="flex-col gap-xs">
+                <div class="card card--amber flex-col" style="gap: 0.3rem;">
+                    <div class="stat-number" style="color: var(--amber-text);">$5.25</div>
+                    <div class="stat-label" style="color: var(--amber-text);">gap to Cresco's effective floor on the hottest item in the state - close it and the value pitch writes itself</div>
+                </div>
+                <div class="card card--subtle flex-col" style="gap: 0.3rem;">
+                    <div class="stat-number">$28+</div>
+                    <div class="stat-label">headroom below GTI/Verano's effective price - room to position Ozone as the smart-money 2g without racing Joos to the bottom</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-number">03 / 10</div>
+    </div></div>
+</section>
+
+<!-- ============ 04 · ALL FORM FACTORS ============ -->
+<section class="slide slide--accent-top" data-slide="4">
+    <div class="slide-scaler-wrap"><div class="slide-scaler">
+    <img class="corner-logo" src="brand-color-icon.svg" alt="Headquarters" width="38" height="38">
+    <div class="slide-content flex-col">
+        <div class="badge reveal mb-xs">Pricing · all form factors</div>
+        <h2 class="section-title reveal mb-xs">Outside 2g vapes, Ascend already owns the effective floor</h2>
+        <p class="subtitle reveal mb-sm">Effective ASP by form factor, all 17 stores. The pricing problem is narrow - it lives in vapes, not across the portfolio.</p>
+        <div class="reveal mb-sm">
+        <table class="data-table">
+            <thead><tr><th>Form factor</th><th class="num">Ascend eff.</th><th class="num">n</th><th class="num">Floor (brand)</th><th class="num">Ceiling (brand)</th><th>Ascend position</th></tr></thead>
+            <tbody>
+                <tr><td><b>2g disposable</b></td><td class="num highlight">$38.25</td><td class="num">4</td><td class="num">$33.00 Cresco</td><td class="num">$68.00 Verano</td><td><span class="status status--yellow"><span class="status-dot"></span>$5.25 above floor</span></td></tr>
+                <tr><td><b>1g cartridge</b></td><td class="num highlight">$24.32</td><td class="num">22</td><td class="num">$23.64 Cresco</td><td class="num">$44.03 GTI</td><td><span class="status status--green"><span class="status-dot"></span>at the floor (-$0.68)</span></td></tr>
+                <tr><td><b>3.5g flower</b></td><td class="num highlight">$18.26</td><td class="num">53</td><td class="num">$18.13 Cresco</td><td class="num">$37.94 GTI</td><td><span class="status status--green"><span class="status-dot"></span>at the floor (-$0.13)</span></td></tr>
+                <tr><td><b>7g flower</b></td><td class="num highlight">$24.09</td><td class="num">17</td><td class="num">$24.09 <b>Ascend</b></td><td class="num">$59.85 GTI</td><td><span class="status status--green"><span class="status-dot"></span>Ascend IS the floor</span></td></tr>
+                <tr><td><b>1g pre-roll single</b></td><td class="num highlight">$7.42</td><td class="num">60</td><td class="num">$6.85 Cresco</td><td class="num">$16.07 GTI</td><td><span class="status status--green"><span class="status-dot"></span>$0.57 above floor</span></td></tr>
+                <tr><td><b>100mg gummies</b></td><td class="num highlight">$7.45</td><td class="num">16</td><td class="num">$7.45 <b>Ascend</b></td><td class="num">$17.08 GTI</td><td><span class="status status--green"><span class="status-dot"></span>Ascend IS the floor</span></td></tr>
+            </tbody>
+        </table>
+        </div>
+        <div class="card card--warm reveal">
+            <p class="subtitle"><b>The takeaway for finance:</b> this isn't a portfolio-wide price problem. Simply Herb and Ozone are already the value play in flower, pre-rolls, and edibles. The one place the ladder breaks is <b>2g vapes - a $5 gap on the highest-velocity item in Illinois</b>. Floor/ceiling among Ascend, GTI, Cresco, Curaleaf, Verano. (14g/28g flower excluded here - BOGO-style promos distort the averages; full data in the workbook.)</p>
+        </div>
+    </div>
+    <div class="slide-number">04 / 10</div>
+    </div></div>
+</section>
+
+<!-- ============ 05 · NUERA ============ -->
+<section class="slide slide--accent-top" data-slide="5">
+    <div class="slide-scaler-wrap"><div class="slide-scaler">
+    <img class="corner-logo" src="brand-color-icon.svg" alt="Headquarters" width="38" height="38">
+    <div class="slide-content flex-col">
+        <div class="badge reveal mb-xs">Deep dive 1 of 3 · nuEra - 9 doors</div>
+        <h2 class="section-title reveal mb-xs">Top-3 in pre-rolls and flower. Locked out of half the vape shelf.</h2>
+        <div class="split-60-40 reveal" style="margin-top: var(--element-gap);">
+            <div class="flex-col gap-xs">
+                <table class="data-table">
+                    <thead><tr><th></th><th>Vape shelf leaders</th><th class="num">Share</th><th class="num">Doors</th></tr></thead>
+                    <tbody>
+                        <tr><td>1</td><td>Joos</td><td class="num">8.1%</td><td class="num">9/9</td></tr>
+                        <tr><td>2</td><td>Midweek Friday</td><td class="num">6.9%</td><td class="num">9/9</td></tr>
+                        <tr><td>3</td><td>Cresco</td><td class="num">6.5%</td><td class="num">9/9</td></tr>
+                        <tr><td>4</td><td>&amp;Shine <span class="footnote">(GTI)</span></td><td class="num">5.3%</td><td class="num">9/9</td></tr>
+                        <tr><td>5</td><td>Fernway</td><td class="num">5.3%</td><td class="num">8/9</td></tr>
+                        <tr class="row-ascend"><td>32</td><td>Ozone</td><td class="num">0.7%</td><td class="num">5/9</td></tr>
+                        <tr class="row-ascend"><td>46</td><td>Simply Herb</td><td class="num">0.2%</td><td class="num">3/9</td></tr>
+                    </tbody>
+                </table>
+                <p class="footnote">Nearly every brand above Ascend is in all nine doors. Ozone vapes are missing at <b>Champaign, East Peoria, Pekin, and Urbana</b>.</p>
+            </div>
+            <div class="flex-col gap-xs">
+                <div class="card card--subtle flex-col" style="gap: 0.35rem;">
+                    <div class="spark-cap"><span><i style="background:#D9A53C;"></i>Ascend active vape SKUs · last 16 weeks</span></div>
+                    <svg class="spark" viewBox="0 0 240 56" preserveAspectRatio="none" aria-label="Ascend vape SKUs at nuEra, 16 week trend">
+                        <polyline class="ln-ascend" points="3.0,43.0 18.6,45.0 34.2,14.0 49.8,3.0 65.4,3.0 81.0,3.0 96.6,3.0 112.2,4.0 127.8,7.0 143.4,10.0 159.0,10.0 174.6,17.0 190.2,21.0 205.8,16.0 221.4,10.0 237.0,13.0"/>
+                    </svg>
+                    <p class="footnote">The Feb–Mar push to 50 SKUs proves nuEra will expand Ascend when asked - it has since drifted back to 40.</p>
+                </div>
+                <div class="metric-mini"><div class="metric-mini__value">Flower #4 · Pre-rolls #3</div><div class="metric-mini__label">Both in 9/9 doors - nuEra already knows Ascend sells</div></div>
+                <div class="metric-mini metric-mini--amber"><div class="metric-mini__value">Cresco: 373 vape SKUs · Ascend: 40</div><div class="metric-mini__label">The whole nuEra vape gap in one line</div></div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-number">05 / 10</div>
+    </div></div>
+</section>
+
+<!-- ============ 06 · BUD & RITA'S ============ -->
+<section class="slide slide--accent-top" data-slide="6">
+    <div class="slide-scaler-wrap"><div class="slide-scaler">
+    <img class="corner-logo" src="brand-color-icon.svg" alt="Headquarters" width="38" height="38">
+    <div class="slide-content flex-col">
+        <div class="badge reveal mb-xs">Deep dive 2 of 3 · Bud &amp; Rita's - 5 doors (Nature's Grace &amp; Wellness retail)</div>
+        <h2 class="section-title reveal mb-xs">You're in every door - and Joos is eating the shelf anyway.</h2>
+        <div class="split-60-40 reveal" style="margin-top: var(--element-gap);">
+            <div class="flex-col gap-xs">
+                <table class="data-table">
+                    <thead><tr><th></th><th>Vape shelf leaders</th><th class="num">Share</th><th class="num">Doors</th></tr></thead>
+                    <tbody>
+                        <tr><td>1</td><td>Joos</td><td class="num">30.6%</td><td class="num">5/5</td></tr>
+                        <tr><td>2</td><td>Mozey Extracts</td><td class="num">9.7%</td><td class="num">5/5</td></tr>
+                        <tr><td>3</td><td>Fernway</td><td class="num">5.9%</td><td class="num">5/5</td></tr>
+                        <tr><td>4</td><td>The Botanist <span class="footnote">(Curaleaf)</span></td><td class="num">4.8%</td><td class="num">5/5</td></tr>
+                        <tr class="row-house"><td>-</td><td>NGW · Slims · Unwind <span class="footnote">house brands</span></td><td class="num">~4%</td><td class="num">5/5</td></tr>
+                        <tr class="row-ascend"><td>11</td><td><b>Ascend</b> (Ozone + Simply Herb)</td><td class="num">3.7%</td><td class="num">5/5</td></tr>
+                    </tbody>
+                </table>
+                <p class="footnote">Grey = the retailer's own brands - they hold protected shelf, so the realistic fight is for the non-house remainder. Ascend is already in all five doors; <b>the fight here is depth and restocking</b>: Wadsworth was down to a single in-stock Ozone vape SKU on capture day.</p>
+            </div>
+            <div class="flex-col gap-xs">
+                <div class="card card--subtle flex-col" style="gap: 0.35rem;">
+                    <div class="spark-cap"><span><i style="background:var(--accent);"></i>Joos</span><span><i style="background:#D9A53C;"></i>Ascend</span><span style="margin-left:auto;">active vape SKUs · 16 wks</span></div>
+                    <svg class="spark" viewBox="0 0 240 56" preserveAspectRatio="none" aria-label="Joos versus Ascend vape SKUs at Bud and Rita's over 16 weeks">
+                        <polyline class="ln-comp" points="3.0,25.3 18.6,21.8 34.2,18.3 49.8,14.9 65.4,15.7 81.0,17.9 96.6,12.0 112.2,3.7 127.8,5.9 143.4,3.0 159.0,3.0 174.6,3.8 190.2,3.6 205.8,6.7 221.4,8.5 237.0,4.9"/>
+                        <polyline class="ln-ascend" points="3.0,43.6 18.6,45.3 34.2,45.5 49.8,46.0 65.4,45.0 81.0,45.0 96.6,43.6 112.2,43.9 127.8,41.9 143.4,44.0 159.0,44.3 174.6,45.9 190.2,46.3 205.8,47.3 221.4,47.1 237.0,47.3"/>
+                    </svg>
+                    <p class="footnote">Joos: 249 → 432 SKUs. Ascend: 84 → 51. The shelf is consolidating around value 2g - the segment Ozone's $38 effective price can fight for.</p>
+                </div>
+                <div class="metric-mini"><div class="metric-mini__value">Pre-rolls #4 · 4.7% share</div><div class="metric-mini__label">Best category here - already beats most MSOs at this account</div></div>
+                <div class="metric-mini metric-mini--amber"><div class="metric-mini__value">Joos 2g effective: $32</div><div class="metric-mini__label">The number Simply Herb has to answer at this account</div></div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-number">06 / 10</div>
+    </div></div>
+</section>
+
+<!-- ============ 07 · EARTHMED ============ -->
+<section class="slide slide--accent-top" data-slide="7">
+    <div class="slide-scaler-wrap"><div class="slide-scaler">
+    <img class="corner-logo" src="brand-color-icon.svg" alt="Headquarters" width="38" height="38">
+    <div class="slide-content flex-col">
+        <div class="badge reveal mb-xs">Deep dive 3 of 3 · EarthMed - 3 doors</div>
+        <h2 class="section-title reveal mb-xs">Your strongest account - sell the vape expansion from the flower throne.</h2>
+        <div class="split-60-40 reveal" style="margin-top: var(--element-gap);">
+            <div class="flex-col gap-xs">
+                <table class="data-table">
+                    <thead><tr><th></th><th>Vape shelf leaders</th><th class="num">Share</th><th class="num">Doors</th></tr></thead>
+                    <tbody>
+                        <tr><td>1</td><td>The Essence <span class="footnote">(Verano)</span></td><td class="num">10.8%</td><td class="num">3/3</td></tr>
+                        <tr><td>2</td><td>Vapin Ape</td><td class="num">10.1%</td><td class="num">3/3</td></tr>
+                        <tr><td>3</td><td>Rove</td><td class="num">9.4%</td><td class="num">3/3</td></tr>
+                        <tr><td>4</td><td>Cresco</td><td class="num">7.1%</td><td class="num">3/3</td></tr>
+                        <tr><td>5</td><td>Savvy <span class="footnote">(Verano)</span></td><td class="num">6.5%</td><td class="num">3/3</td></tr>
+                        <tr class="row-ascend"><td>12</td><td><b>Ascend</b> - Ozone 3/3, Simply Herb 1/3</td><td class="num">2.1%</td><td class="num">3/3</td></tr>
+                    </tbody>
+                </table>
+                <p class="footnote">Verano controls ~18% of the vape shelf across two brands at <b>$68 effective</b> on 2g - the premium end is crowded, the value end is open.</p>
+            </div>
+            <div class="flex-col gap-xs">
+                <div class="card card--subtle flex-col" style="gap: 0.35rem;">
+                    <div class="spark-cap"><span><i style="background:#D9A53C;"></i>Ascend active flower SKUs · 16 wks</span></div>
+                    <svg class="spark" viewBox="0 0 240 56" preserveAspectRatio="none" aria-label="Ascend flower SKUs at EarthMed, 16 week trend">
+                        <polyline class="ln-ascend" points="3.0,3.0 18.6,5.5 34.2,15.3 49.8,26.0 65.4,6.5 81.0,14.6 96.6,25.0 112.2,31.3 127.8,36.6 143.4,17.8 159.0,13.1 174.6,28.8 190.2,38.2 205.8,40.1 221.4,30.0 237.0,31.9"/>
+                    </svg>
+                    <p class="footnote">Sawtooth pattern = sell down, restock, repeat. That's velocity - EarthMed keeps rebuying. It's also 39 days of stockout risk we can watch for you.</p>
+                </div>
+                <div class="metric-mini"><div class="metric-mini__value">#2 supplier group in flower</div><div class="metric-mini__label">6.7% shelf share - ahead of every MSO at this account; the credibility card</div></div>
+                <div class="metric-mini metric-mini--amber"><div class="metric-mini__value">Simply Herb vapes: 1 of 3 doors</div><div class="metric-mini__label">Addison and Rosemont don't carry it - two named doors to ask for</div></div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-number">07 / 10</div>
+    </div></div>
+</section>
+
+<!-- ============ 08 · SELL STORIES ============ -->
+<section class="slide slide--accent-top" data-slide="8">
+    <div class="slide-scaler-wrap"><div class="slide-scaler">
+    <img class="corner-logo" src="brand-color-icon.svg" alt="Headquarters" width="38" height="38">
+    <div class="slide-content flex-col">
+        <div class="badge reveal mb-xs">The plays</div>
+        <h2 class="section-title reveal mb-xs">Three sell stories, ready for the next buyer call</h2>
+        <p class="subtitle reveal mb-sm">Each one names the doors, the products, and the competitor reference the buyer already respects.</p>
+        <div class="three-col reveal" style="flex: 1;">
+            <div class="card card--subtle flex-col gap-xs">
+                <span class="tag">nuEra · reopen the vape doors</span>
+                <p class="subtitle" style="flex:1;">"You carry Ozone vapes in 5 doors and our pre-rolls rank top-3 chain-wide. Champaign, East Peoria, Pekin, Urbana are buying their 2g value segment from Cresco at $33 out the door - Ozone matches that segment at $38 with a brand your shoppers already know from your own shelf."</p>
+                <div class="metric-mini"><div class="metric-mini__value">4 named doors</div><div class="metric-mini__label">+ Feb–Mar expansion to 50 SKUs proves the chain will say yes</div></div>
+            </div>
+            <div class="card card--subtle flex-col gap-xs">
+                <span class="tag">Bud &amp; Rita's · win the restock</span>
+                <p class="subtitle" style="flex:1;">"Joos went from 249 to 432 SKUs on your shelf in four months because they keep it stocked. We're in all 5 doors but Wadsworth was down to one Ozone vape SKU this week. Give Simply Herb the value-2g slot at $32–35 effective and we'll keep it stocked."</p>
+                <div class="metric-mini"><div class="metric-mini__value">Win the restock cycle</div><div class="metric-mini__label">House brands (NGW/Slims/Unwind) excluded from the contestable shelf math</div></div>
+            </div>
+            <div class="card card--subtle flex-col gap-xs">
+                <span class="tag">EarthMed · extend from strength</span>
+                <p class="subtitle" style="flex:1;">"We're your #2 flower supplier - you already know our sell-through. The vape wall is premium-heavy: Verano holds 18% at $68 effective. Ozone at $38 gives Addison and Rosemont the value 2g they're missing, and Simply Herb fills the slot McHenry already proved."</p>
+                <div class="metric-mini"><div class="metric-mini__value">2 named doors</div><div class="metric-mini__label">Anchored on the #2 flower position - strength sells strength</div></div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-number">08 / 10</div>
+    </div></div>
+</section>
+
+<!-- ============ 09 · FINANCE ONE-PAGER ============ -->
+<section class="slide slide--accent-top" data-slide="9">
+    <div class="slide-scaler-wrap"><div class="slide-scaler">
+    <img class="corner-logo" src="brand-color-icon.svg" alt="Headquarters" width="38" height="38">
+    <div class="slide-content flex-col">
+        <div class="badge reveal mb-xs">For your finance team</div>
+        <h2 class="section-title reveal mb-xs">The pricing case, in one forwardable table</h2>
+        <p class="subtitle reveal mb-sm">Real shelf-level effective prices - not keystone-assumed BDSA averages. Built to settle the "are we out of line?" question with observed data.</p>
+        <div class="reveal mb-sm">
+        <table class="data-table">
+            <thead><tr><th>Form factor</th><th class="num">Ascend effective ASP</th><th class="num">Competitive floor</th><th class="num">Gap</th><th>Recommendation</th></tr></thead>
+            <tbody>
+                <tr class="row-ascend"><td><b>2g disposable vape</b></td><td class="num">$38.25</td><td class="num">$33.00 (Cresco) · $32 (value brands)</td><td class="num negative">+$5.25</td><td><b>Review</b> - the one gap that matters; highest-velocity segment in IL</td></tr>
+                <tr><td>1g cartridge</td><td class="num">$24.32</td><td class="num">$23.64 (Cresco)</td><td class="num">+$0.68</td><td>Hold - competitive within noise</td></tr>
+                <tr><td>3.5g flower</td><td class="num">$18.26</td><td class="num">$18.13 (Cresco)</td><td class="num">+$0.13</td><td>Hold - at the floor</td></tr>
+                <tr><td>7g flower</td><td class="num">$24.09</td><td class="num">Ascend is the floor</td><td class="num positive">-</td><td>Hold - consider whether you're leaving margin on the table</td></tr>
+                <tr><td>1g pre-roll single</td><td class="num">$7.42</td><td class="num">$6.85 (Cresco)</td><td class="num">+$0.57</td><td>Hold - value position intact</td></tr>
+                <tr><td>100mg gummies</td><td class="num">$7.45</td><td class="num">Ascend is the floor</td><td class="num positive">-</td><td>Hold - already the value leader</td></tr>
+            </tbody>
+        </table>
+        </div>
+        <div class="card card--warm reveal">
+            <p class="subtitle"><b>Worth saying plainly:</b> these are retail effective prices at 17 stores, the retail signal of wholesale positioning rather than your invoice price. But it's observed, store-level, and discount-inclusive - the number BDSA's keystone assumption can't give you. The wholesale conversation starts from here.</p>
+        </div>
+    </div>
+    <div class="slide-number">09 / 10</div>
+    </div></div>
+</section>
+
+<!-- ============ 10 · WEEKLY WATCH ============ -->
+<section class="slide slide--dark" data-slide="10">
+    <div class="slide-scaler-wrap"><div class="slide-scaler">
+    <img class="corner-logo" src="brand-color-icon.svg" alt="Headquarters" width="38" height="38">
+    <div class="slide-content flex-col gap-sm">
+        <div class="badge badge--dark reveal">What happens next</div>
+        <h2 class="section-title reveal" style="max-width: 26ch;">This report is a snapshot. The edge comes from watching it move.</h2>
+        <p class="subtitle reveal" style="max-width: 60ch;">We've been logging these three accounts weekly for a year. Here's what the ongoing watch looks like:</p>
+        <div class="three-col reveal" style="margin-top: 0.3rem;">
+            <div class="card card--dark flex-col gap-xs">
+                <span class="tag tag--white">Weekly</span>
+                <p class="subtitle">Stockout &amp; restock alerts on your brands and your rivals' - in the last 14 days alone, Ascend products logged <b style="color:#fff;">39 out-of-stock days</b> across these accounts. Every one is a missed sale or a missed restock call.</p>
+            </div>
+            <div class="card card--dark flex-col gap-xs">
+                <span class="tag tag--white">Weekly</span>
+                <p class="subtitle">Price-move alerts: when Cresco's effective 2g price moves, or Joos runs a new promo at Bud &amp; Rita's, you hear about it that week - not in next quarter's BDSA refresh.</p>
+            </div>
+            <div class="card card--dark flex-col gap-xs">
+                <span class="tag tag--white">Monthly</span>
+                <p class="subtitle">This full report refreshed: scorecards, ladders, and door-level whitespace - extendable to any other Illinois account on your opportunity list.</p>
+            </div>
+        </div>
+        <p class="footnote reveal" style="color: rgba(255,255,255,0.45); margin-top: 0.4rem;">Data: Hoodie Analytics, captured June 10–11, 2026 · 17 storefronts · full workbook + data appendix accompany this deck · Headquarters (HQ)</p>
+    </div>
+    <div class="slide-number">10 / 10</div>
+    </div></div>
+</section>
+
+<script>
+class SlidePresentation {
+    constructor() {
+        this.slides = document.querySelectorAll('.slide');
+        this.currentSlide = 0;
+        this.touchStartY = 0;
+        this.createNavDots();
+        this.setupObserver();
+        this.setupKeyboard();
+        this.setupTouch();
+        this.setupWheel();
+        this.updateProgress();
+        this.slides[0].classList.add('visible');
+    }
+    createNavDots() {
+        const nav = document.getElementById('navDots');
+        this.slides.forEach((_, i) => {
+            const dot = document.createElement('button');
+            dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+            dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+            dot.addEventListener('click', () => this.goToSlide(i));
+            nav.appendChild(dot);
+        });
+        this.dots = nav.querySelectorAll('.nav-dot');
+    }
+    setupObserver() {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    const index = Array.from(this.slides).indexOf(entry.target);
+                    this.currentSlide = index;
+                    this.updateDots();
+                    this.updateProgress();
+                }
+            });
+        }, { threshold: 0.5 });
+        this.slides.forEach(slide => observer.observe(slide));
+    }
+    setupKeyboard() {
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); this.nextSlide(); }
+            else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); this.prevSlide(); }
+        });
+    }
+    setupTouch() {
+        document.addEventListener('touchstart', (e) => { this.touchStartY = e.touches[0].clientY; }, { passive: true });
+        document.addEventListener('touchend', (e) => {
+            const diff = this.touchStartY - e.changedTouches[0].clientY;
+            if (Math.abs(diff) > 50) { diff > 0 ? this.nextSlide() : this.prevSlide(); }
+        }, { passive: true });
+    }
+    setupWheel() {
+        let lastTime = 0;
+        document.addEventListener('wheel', (e) => {
+            const now = Date.now();
+            if (now - lastTime < 800) return;
+            lastTime = now;
+            if (e.deltaY > 0) this.nextSlide(); else if (e.deltaY < 0) this.prevSlide();
+        }, { passive: true });
+    }
+    goToSlide(index) {
+        if (index < 0 || index >= this.slides.length) return;
+        this.currentSlide = index;
+        this.slides[index].scrollIntoView({ behavior: 'smooth' });
+        this.updateDots();
+        this.updateProgress();
+    }
+    nextSlide() { this.goToSlide(this.currentSlide + 1); }
+    prevSlide() { this.goToSlide(this.currentSlide - 1); }
+    updateDots() { this.dots.forEach((dot, i) => { dot.classList.toggle('active', i === this.currentSlide); }); }
+    updateProgress() {
+        const progress = ((this.currentSlide + 1) / this.slides.length) * 100;
+        document.getElementById('progressBar').style.width = progress + '%';
+    }
+}
+document.addEventListener('DOMContentLoaded', () => { new SlidePresentation(); });
+</script>
+</body>
+</html>
